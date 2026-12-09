@@ -1,0 +1,72 @@
+== 1. Opening position (end of year 9) ==
+Undiscounted reserve on the 9 x 9 triangle: 16,663,812 (the reserving project's back-test fitted the same triangle: 16,663,812)
+Running the bootstrap on the 9 x 9 triangle for the opening risk adjustment...
+Opening present value of cash flows (claims and handling): 15,870,185 
+Opening risk adjustment: 1,802,613 
+Opening liability for incurred claims: 17,672,798 
+
+== 2. Closing position (end of year 10) ==
+Closing liability for incurred claims: 19,455,381 (origin years 1 to 9: 14,568,244  origin year 10: 4,887,137 )
+
+== 3. Claims paid in the year ==
+Origin years 1 to 9: actual 5,649,531  expected at the start of the year 4,841,124  (actual / expected 1.167 )
+Origin year 10: 344,014 
+Including claims handling costs: 6,233,287 
+
+== 4. Liability for remaining coverage ==
+                                     item   amount
+ Opening liability for remaining coverage  3573556
+                        Premiums received  7147112
+                        Insurance revenue -7147112
+ Closing liability for remaining coverage  3573556
+
+== 5. Liability for incurred claims: roll-forward ==
+                                                          item   amount
+                         Opening liability for incurred claims 17672798
+ Claims incurred in the year (current service, origin year 10)  5244911
+        Changes relating to past service (origin years 1 to 9)  2195195
+         Insurance finance expense (unwinding of the discount)   575762
+                                Claims and handling costs paid -6233287
+                         Closing liability for incurred claims 19455381
+
+Changes relating to past service, split:
+                                                    item  amount
+                   Claims paid above (below) expectation  856981
+             Change in the estimate of future cash flows 2066253
+ Change in the risk adjustment (release and re-estimate) -728039
+                                                   Total 2195195
+A positive figure is an adverse change (an expense). The risk adjustment falls as the opening risk expires.
+
+== 6. Income statement for year 10 ==
+                                             item   amount
+                                Insurance revenue  7147112
+ Claims and handling costs incurred, current year -5244911
+                                Acquisition costs -1072067
+                                   Other expenses  -357356
+                 Changes relating to past service -2195195
+                       Insurance service expenses -8869529
+                         Insurance service result -1722417
+                        Insurance finance expense  -575762
+          Result before investment income and tax -2298179
+
+Ratios to insurance revenue:
+                              ratio value
+                Current-year claims 0.734
+     Acquisition and other expenses 0.200
+                       Past service 0.307
+                     Combined ratio 1.241
+ Combined ratio before past service 0.934
+Adverse past-service development as a share of the opening liability: 12.4 %
+The back-test in the reserving project found claims 17% above expectation. Here that shows up as
+adverse development on past years, and it turns a year that is profitable on current claims into a loss.
+
+== 7. Checks ==
+Closing present value agrees with step 2: TRUE 
+Closing liability for incurred claims agrees with step 3: TRUE 
+Closing liability for remaining coverage agrees with step 4: TRUE 
+Opening reserve agrees with the reserving project's 9 x 9 fit: TRUE 
+Past-service components add up to the balancing figure: TRUE 
+Liability roll-forward closes: TRUE 
+Result equals net cash flow less the change in the liabilities: TRUE 
+
+Done. Please send output/step5_log.txt and the two PNG files in output/.

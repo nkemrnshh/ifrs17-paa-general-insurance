@@ -1,0 +1,45 @@
+== 1. Liability for remaining coverage ==
+Written premium per year: 7,147,112 
+Policies are written evenly through the year with a 12 month term, so 50 % of the latest year's premium is unearned at the valuation date.
+Liability for remaining coverage (unearned premium): 3,573,556 
+Acquisition costs paid on the latest year's premium (expensed when incurred): 1,072,067 
+
+== 2. Expected cost of the unexpired coverage ==
+Present value factor for a new accident year's claims: 0.8658 
+Risk adjustment as a share of the present value (origin year 10 in step 3): 14.1 %
+                                                     item  amount
+ Expected claims on the unexpired coverage (undiscounted) 2501489
+                                  Present value of claims 2165699
+                   Present value of claims handling costs   86628
+                          Present value of other expenses  175292
+                                          Risk adjustment  316720
+         Fulfilment cash flows for the remaining coverage 2744339
+
+== 3. Onerous contract test ==
+Liability for remaining coverage (unearned premium): 3,573,556 
+Fulfilment cash flows for the remaining coverage:    2,744,339 
+Fulfilment cash flows as a share of the unearned premium: 76.8 %
+Onerous: FALSE   Loss component: 0 
+
+Break-even expected loss ratio (where the unexpired coverage turns onerous): 92.6 %
+That is 32 % above the assumed loss ratio of 70 %.
+Acquisition costs are already spent and expensed, so only the cost of the remaining cover is tested.
+
+== 4. The test at other expected loss ratios ==
+ expected_loss_ratio fulfilment_cash_flows share_of_unearned_premium onerous loss_component
+                 0.5               2010326                     0.563   FALSE              0
+                 0.6               2377333                     0.665   FALSE              0
+                 0.7               2744339                     0.768   FALSE              0
+                 0.8               3111346                     0.871   FALSE              0
+                 0.9               3478353                     0.973   FALSE              0
+                 1.0               3845360                     1.076    TRUE         271804
+                 1.1               4212366                     1.179    TRUE         638810
+                 1.2               4579373                     1.281    TRUE        1005817
+
+== 5. Checks ==
+With a zero loss ratio only the other expenses remain: TRUE 
+Fulfilment cash flows equal the sum of their parts: TRUE 
+Cost equals the unearned premium at the break-even ratio: TRUE 
+Present value factor is below 1: TRUE 
+
+Done. Please send output/step4_log.txt and the two PNG files in output/.

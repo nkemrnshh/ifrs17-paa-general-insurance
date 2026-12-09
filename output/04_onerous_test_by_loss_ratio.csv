@@ -1,0 +1,9 @@
+"expected_loss_ratio","fulfilment_cash_flows","share_of_unearned_premium","onerous","loss_component"
+0.5,2010326,0.563,FALSE,0
+0.6,2377333,0.665,FALSE,0
+0.7,2744339,0.768,FALSE,0
+0.8,3111346,0.871,FALSE,0
+0.9,3478353,0.973,FALSE,0
+1,3845360,1.076,TRUE,271804
+1.1,4212366,1.179,TRUE,638810
+1.2,4579373,1.281,TRUE,1005817

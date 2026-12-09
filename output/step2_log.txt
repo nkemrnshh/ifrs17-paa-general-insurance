@@ -1,0 +1,62 @@
+== 1. Payment pattern ==
+Each origin year's reserve is spread over its remaining development years in proportion to the
+chain-ladder pattern. Calendar year k after the valuation date = origin + development year - 1 - 10.
+Largest difference between payments and reserve, by origin year: 0.0000000004656613 (should be about 0)
+
+== 2. Discounting at 3.9 % with payments at 0.5 of the way through each year ==
+ years_after_valuation years_to_payment  claims handling_costs discount_factor pv_claims pv_handling
+                     1              0.5 5226536         209061          0.9811   5127506      205100
+                     2              1.5 4179394         167176          0.9442   3946299      157852
+                     3              2.5 3131668         125267          0.9088   2846012      113840
+                     4              3.5 2127272          85091          0.8747   1860667       74427
+                     5              4.5 1561879          62475          0.8418   1314854       52594
+                     6              5.5 1177744          47110          0.8102    954257       38170
+                     7              6.5  744287          29771          0.7798    580416       23217
+                     8              7.5  445521          17821          0.7506    334389       13376
+                     9              8.5   86555           3462          0.7224     62526        2501
+                    10              9.5       0              0          0.6953         0           0
+ pv_total
+  5332606
+  4104151
+  2959852
+  1935094
+  1367448
+   992427
+   603633
+   347765
+    65027
+        0
+
+By origin year:
+ origin undiscounted_claims pv_claims pv_handling pv_total discount_effect
+      1                   0         0           0        0              NA
+      2               94634     92841        3714    96554          0.0189
+      3              469511    457166       18287   475452          0.0263
+      4              709638    675892       27036   702928          0.0476
+      5              984889    924348       36974   961322          0.0615
+      6             1419459   1312001       52480  1364481          0.0757
+      7             2177641   1992610       79704  2072315          0.0850
+      8             3920301   3584058      143362  3727420          0.0858
+      9             4278972   3868170      154727  4022896          0.0960
+     10             4625811   4119841      164794  4284635          0.1094
+
+Undiscounted claims reserve:                  18,680,856 
+Present value of claims:                      17,026,926 
+Present value of claims handling costs:       681,077 
+Present value of cash flows for incurred claims: 17,708,003 (before the risk adjustment)
+Discount effect: 8.85 % of the undiscounted reserve
+Average time to payment: 2.49 years
+
+== 3. Checks ==
+At a 0% discount rate the total equals undiscounted claims plus handling costs: TRUE 
+Present value is below the undiscounted amount: TRUE 
+Payments by year add up to the reserve: TRUE 
+
+Quick look at the discount rate (full sensitivities come in step 7):
+ discount_rate pv_with_handling change_vs_base
+         0.000         19428090         0.0971
+         0.029         18118825         0.0232
+         0.039         17708003         0.0000
+         0.049         17315894        -0.0221
+
+Done. Please send output/step2_log.txt and the two PNG files in output/.

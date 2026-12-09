@@ -1,0 +1,53 @@
+== 1. Estimate of ultimate claims for each origin year at each year-end (undiscounted, before handling costs) ==
+ origin end_year_5 end_year_6 end_year_7 end_year_8 end_year_9 end_year_10 paid_to_date liability
+      1    2745596    3319994    3466336    3606286    3833515     3901463      3901463         0
+      2    4150472    4593859    4301671    4835520    5223668     5433719      5339085     94634
+      3    3917459    4595227    4731067    4689385    5166852     5378826      4909315    469511
+      4    4199803    4483756    5332784    5025115    5385777     5297906      4588268    709638
+      5    5074673    3807071    4562138    4187585    4582629     4858200      3873311    984889
+      6         NA    4696908    4808946    4663962    4671611     5111171      3691712   1419459
+      7         NA         NA    5576673    4614187    5531128     5660771      3483130   2177641
+      8         NA         NA         NA    4386952    5535593     6784799      2864498   3920301
+      9         NA         NA         NA         NA    5097584     5642266      1363294   4278972
+     10         NA         NA         NA         NA         NA     4969825       344014   4625811
+
+Origin years not yet in the portfolio at a year-end are blank. Paid to date is the latest cumulative amount.
+
+== 2. Prior-year development: how much the estimates for existing origin years changed in each year ==
+ calendar_year opening_estimate development pct_of_opening
+             6         20088003      711903           3.54
+             7         25496813     1706129           6.69
+             8         32779616    -1157576          -3.53
+             9         36008991     3921782          10.89
+            10         45028357     3040764           6.75
+A positive figure means the estimates went up (adverse). 4 of 5 years were adverse.
+
+== 3. Rolling back-test: claims paid in the next year, actual against expected ==
+ valuation_year test_year expected  actual actual_over_expected
+              5         6  3974514 3506176                0.882
+              6         7  4054706 4709622                1.162
+              7         8  4564053 3551776                0.778
+              8         9  4202731 4844380                1.153
+              9        10  4841124 5649531                1.167
+
+Pooled over the five years: 1.029  range: 0.778 to 1.167 
+The reserving project tested only the last of these (1.167). Across five diagonals the picture is mixed, which is what one diagonal could not show.
+
+== 4. Reconciliation of the claims figures to the liability for incurred claims ==
+                                         item   amount
+ Undiscounted claims (liability column above) 18680856
+                        Claims handling costs   747234
+                      Undiscounted cash flows 19428090
+                        Effect of discounting -1720087
+                  Present value of cash flows 17708003
+       Risk adjustment for non-financial risk  1747378
+                Liability for incurred claims 19455381
+
+== 5. Checks ==
+Latest estimates agree with step 1: TRUE 
+Estimates at year-end 9 total 45,028,357 (the reserving project's 9 x 9 fit): TRUE 
+Year 10 actual / expected agrees with step 5: TRUE 
+Reconciliation ends at the step 3 liability: TRUE 
+Liability column adds up to the undiscounted reserve: TRUE 
+
+Done. Please send output/step6_log.txt and the two PNG files in output/.

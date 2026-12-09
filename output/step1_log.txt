@@ -1,0 +1,65 @@
+R version: R version 4.6.2 (2026-10-29 ucrt) 
+ChainLadder version: 0.2.21 
+
+== 1. Assumptions (all inputs are in scripts/assumptions.R) ==
+ item                                        value   basis                          
+ Policy term (months)                        12      Assumption                     
+ Unearned share of the latest year's premium 0.5     Worked out from the policy term
+ Expected loss ratio                         0.7     Assumption                     
+ Acquisition costs (share of premium)        0.15    Assumption                     
+ Claims handling costs (share of claims)     0.04    Assumption                     
+ Other expenses (share of premium)           0.05    Assumption                     
+ Discount rate (flat)                        0.039   Assumption                     
+ Timing of claim payments within a year      0.5     Modelling choice               
+ Confidence level for the risk adjustment    0.75    Assumption                     
+ Tail factor beyond development year 10      1       Modelling choice               
+ Bootstrap simulations                       10000   Modelling choice               
+ Random seed                                 2026    Modelling choice               
+ Bootstrap process distribution              od.pois Modelling choice               
+
+== 2. GenIns triangle checks ==
+Size: 10 x 10 
+Cells inside the triangle filled: TRUE 
+Cells outside the triangle empty: TRUE 
+Negative incremental amounts: 0 
+The triangle does not say whether the amounts are paid or incurred, or which line of business or
+currency. This project treats the amounts as paid claims for the payment pattern.
+
+== 3. Chain-ladder (volume-weighted, tail 1 ) ==
+ origin dev_year  latest share_reported ultimate reserve
+      1       10 3901463         1.0000  3901463       0
+      2        9 5339085         0.9826  5433719   94634
+      3        8 4909315         0.9127  5378826  469511
+      4        7 4588268         0.8661  5297906  709638
+      5        6 3873311         0.7973  4858200  984889
+      6        5 3691712         0.7223  5111171 1419459
+      7        4 3483130         0.6153  5660771 2177641
+      8        3 2864498         0.4222  6784799 3920301
+      9        2 1363294         0.2416  5642266 4278972
+     10        1  344014         0.0692  4969825 4625811
+
+Total undiscounted reserve: 18,680,856 
+Matches the reserving project (18,680,856): TRUE 
+
+== 4. Bootstrap of the total reserve (10,000 simulations, seed 2026) ==
+Running...
+Mean: 18,853,748  standard deviation: 2,960,107 
+Same as the reserving project (mean 18,853,748; 75th percentile 20,697,117) if the R and package versions match.
+ percentile total_reserve margin_over_mean
+       50th      18706058          -0.0078
+       75th      20697117           0.0978
+       90th      22680876           0.2030
+       95th      23900674           0.2677
+     99.5th      27716383           0.4701
+
+Risk adjustment margin at the chosen 75 th percentile: 9.8 % above the mean
+(The bootstrap has no tail factor, so with a tail above 1.00 it no longer matches the chain-ladder reserve.)
+
+== 5. Premium and unearned premium implied by the assumptions ==
+A priori ultimate (mean of origin years 1 to 4): 5,002,978 
+Written premium per year (a priori ultimate / expected loss ratio): 7,147,112 
+Unearned premium at the valuation date: 3,573,556 ( 50 % of the latest year's premium)
+Expected combined ratio before discounting and the risk adjustment: 92.8 %
+The premium is a modelling choice made so that the expected loss ratio holds. It is not data.
+
+Done. Please send output/step1_log.txt.

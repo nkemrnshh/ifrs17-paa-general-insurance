@@ -1,0 +1,54 @@
+Running the two bootstraps (full triangle and 9 x 9 triangle)...
+Same simulations as step 1: TRUE 
+
+== 1. Closing liability for incurred claims and its parts ==
+          scenario pv_cash_flows risk_adjustment liability  change
+         Base case      17708003         1747378  19455381  0.0000
+ Discount rate -1%      18118825         1786702  19905528  0.0231
+ Discount rate +1%      17315894         1708674  19024568 -0.0221
+    Confidence 60%      17708003          550555  18258558 -0.0615
+    Confidence 90%      17708003         3616089  21324091  0.0961
+    Confidence 95%      17708003         4762341  22470344  0.1550
+         Tail 1.02      18617992         1842822  20460814  0.0517
+         Tail 1.05      19982976         1988257  21971234  0.1293
+    Loss ratio 85%      17708003         1747378  19455381  0.0000
+  Combined adverse      20504668         4147927  24652595  0.2671
+
+== 2. Onerous test on the remaining coverage ==
+          scenario expected_cost_share_of_unearned_premium loss_component
+         Base case                                   0.768              0
+ Discount rate -1%                                   0.794              0
+ Discount rate +1%                                   0.743              0
+    Confidence 60%                                   0.707              0
+    Confidence 90%                                   0.863              0
+    Confidence 95%                                   0.921              0
+         Tail 1.02                                   0.764              0
+         Tail 1.05                                   0.758              0
+    Loss ratio 85%                                   0.922              0
+  Combined adverse                                   1.055         196921
+
+== 3. Result for the latest year ==
+          scenario past_service finance_expense combined_ratio   result change_vs_base
+         Base case      2195195          575762          1.241 -2298179              0
+ Discount rate -1%      2245935          439361          1.268 -2353988         -55809
+ Discount rate +1%      2145095          705328          1.215 -2243098          55081
+    Confidence 60%      2753313          525379          1.261 -2393245         -95066
+    Confidence 90%      1332568          654100          1.210 -2158228         139951
+    Confidence 95%       678399          706846          1.174 -1952037         346143
+         Tail 1.02      2210227          610128          1.254 -2422434        -124254
+         Tail 1.05      2250538          661027          1.275 -2627756        -329576
+    Loss ratio 85%      2195195          575762          1.241 -2298179              0
+  Combined adverse      1429823          571873          1.274 -2531657        -233477
+
+== 4. Checks ==
+Base liability agrees with step 3: TRUE 
+Base result agrees with step 5: TRUE 
+Base onerous test agrees with step 4: FALSE 
+A lower discount rate raises the liability: TRUE 
+A higher confidence level raises the risk adjustment: TRUE 
+A higher tail raises the liability: TRUE 
+
+The tail scenarios scale the bootstrap, so their risk adjustments are approximate. The premium is held at its
+base value throughout. Each scenario changes assumptions, not data: none is a forecast.
+
+Done. Please send output/step7_log.txt and the two PNG files in output/.

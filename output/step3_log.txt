@@ -1,0 +1,55 @@
+== 1. Bootstrap simulations, discounted with the step 2 payment pattern ==
+Discount ratio by origin year (present value / undiscounted):
+ [1] 1.0000 0.9811 0.9737 0.9524 0.9385 0.9243 0.9150 0.9142 0.9040 0.8906
+Running the bootstrap again (same seed as step 1)...
+Same simulations as step 1: TRUE 
+Mean undiscounted: 18,853,748  mean discounted: 17,183,461 
+Chain-ladder present value of claims (step 2): 17,026,926 (the bootstrap mean sits slightly above the chain-ladder figure)
+
+== 2. Risk adjustment at different confidence levels ==
+ confidence_level ra_undiscounted_claims ra_discounted_claims ra_with_handling ra_share_of_pv
+            0.500                -147691              -134455          -139833        -0.0079
+            0.600                 579777               529380           550555         0.0311
+            0.750                1843369              1680171          1747378         0.0987
+            0.900                3827127              3477008          3616089         0.2042
+            0.950                5046926              4579175          4762341         0.2689
+            0.995                8862635              7996606          8316471         0.4696
+At the 50th percentile the margin is slightly negative because the distribution is skewed to the right.
+A risk adjustment would not be set below zero.
+
+Selected confidence level: 75 %
+Risk adjustment: 1,747,378 ( 9.9 % of the present value of the cash flows)
+
+== 3. Liability for incurred claims ==
+                                   item   amount
+                Present value of claims 17026926
+ Present value of claims handling costs   681077
+     Present value of future cash flows 17708003
+ Risk adjustment for non-financial risk  1747378
+          Liability for incurred claims 19455381
+
+For comparison, the undiscounted chain-ladder reserve is 18,680,856 
+Disclosure: the risk adjustment corresponds to the 75 th percentile of the bootstrap distribution of the discounted claims.
+
+== 4. Allocation of the risk adjustment to origin years ==
+In proportion to the standard deviation of each origin year's discounted simulated reserve.
+ origin pv_cash_flows risk_adjustment liability ra_share_of_pv
+      1             0               0         0             NA
+      2         96554           38736    135290          0.401
+      3        475452           72279    547731          0.152
+      4        702928           85088    788016          0.121
+      5        961322           98357   1059679          0.102
+      6       1364481          119142   1483623          0.087
+      7       2072315          155562   2227877          0.075
+      8       3727420          248770   3976190          0.067
+      9       4022896          326942   4349838          0.081
+     10       4284635          602502   4887137          0.141
+This is a simple allocation for presentation. IFRS 17 does not require one for the balance sheet.
+
+== 5. Checks ==
+Allocated risk adjustment adds up to the total (within rounding): TRUE 
+Discounted mean is below the undiscounted mean: TRUE 
+Liability equals present value plus risk adjustment: TRUE 
+Risk adjustment rises with the confidence level: TRUE 
+
+Done. Please send output/step3_log.txt and the two PNG files in output/.
